@@ -1,5 +1,7 @@
 # Expreso
 
+🌐 **En línea:** https://expreso.juanfeliperico123.workers.dev/
+
 Tienda web de café y productos con Ganoderma lucidum (Gano Excel) para Colombia. Todo está en **un solo archivo HTML**.
 
 - **Web:** `index.html`. Ábrelo en el navegador o publícalo en Cloudflare Pages o Netlify (GitHub Pages no permite tiendas).

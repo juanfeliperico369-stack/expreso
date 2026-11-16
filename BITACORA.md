@@ -240,3 +240,10 @@ Tarea de hoy: <...>
 2. Cloudflare: el host api.cloudflare.com es accesible desde el entorno "Coffeezero" y wrangler 4.162.0 está instalado en el scratchpad. El token del dueño se guardó como secreto de red, pero Cloudflare responde 6111 ("Invalid format for Authorization header") en los 2 intentos: el valor pegado no es un API Token, o el formulario no se guardó como tipo Bearer.
 3. Se le entregó al dueño `expreso-web.zip` (contenido de `dist/`) para subirlo a mano en Workers & Pages → Upload assets.
 4. Para publicar cuando el token esté bien: `python3 tools/build_dist.py && CLOUDFLARE_API_TOKEN=proxy-injected npx wrangler pages deploy dist --project-name expreso`. Antes hay que crear el proyecto y pasar CLOUDFLARE_ACCOUNT_ID; el ID se obtiene con GET /client/v4/accounts.
+
+### Sesión 12b · 2026-11-16 · ¡EN LÍNEA!
+1. **Web pública: https://expreso.juanfeliperico123.workers.dev/** (Cloudflare Workers, subida a mano por el dueño con `expreso-web.zip`).
+2. Revisado en vivo: HTTP 200, `index.html` idéntico a `dist/`, cabeceras de seguridad aplicadas (HSTS, nosniff, Referrer-Policy, CSP frame-ancestors), og.jpg y fotos del catálogo responden 200, y `BITACORA.md`, `GUIA-NEGOCIO.md` y `_headers` dan 404 (no son públicos). En Chromium móvil: 21 productos y 0 errores. Al principio dio un error de TLS porque el certificado del subdominio workers.dev se estaba creando; se resolvió solo en minutos.
+3. Se corrió `set_domain.py` con ese dominio: canonical, og:image, robots.txt, sitemap.xml y los catálogos de Meta y marketplaces ya apuntan al link real.
+4. **Cómo actualizar la web (mientras no haya token):** `python3 tools/build_dist.py` → comprimir el **contenido** de `dist/` en un zip (index.html en la raíz del zip) → el dueño lo sube en Cloudflare → Workers & Pages → expreso → nueva versión/despliegue.
+5. Si algún día hay un API Token válido, usar wrangler (ver Sesión 12). Ojo: el despliegue actual es un **Worker** (workers.dev), no un proyecto de Pages.
