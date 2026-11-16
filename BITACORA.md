@@ -31,6 +31,7 @@
 | `GUIA-NEGOCIO.md` | Estrategia y costos del negocio online. |
 | `docs/GUIONES-VIDEOS.md` | 10 guiones de video (gancho, desarrollo, cierre, enlace con UTM) y calendario de 2 semanas. |
 | `docs/WHATSAPP-PLANTILLAS.md` | Respuestas rápidas, etiquetas y secuencia de seguimiento de cada cliente (pedido → recompra → club → negocio). |
+| `tools/build_dist.py` | Arma `dist/` con **solo lo público** (index.html, `_headers`, robots, sitemap, og.jpg y fotos del catálogo). **Publica siempre `dist/`, nunca la raíz**, porque la raíz tiene la bitácora, la guía y el plan. |
 | `tools/admin.py` | **La forma recomendada de hacer cambios del día a día**: `listar`, `whatsapp`, `precio`, `agotado`/`disponible`, `promo`, `envio`, `envio-gratis`, `ga4`, `pixel`, `red`. Valida formatos y edita `index.html` sin romperlo. |
 | `tools/export_catalog.py` | Saca de `PRODUCTOS` el catálogo para Meta (Facebook, Instagram y WhatsApp) y los marketplaces: `export/*.csv` y `assets/catalogo/*.jpg` (800×800). `set_domain.py` lo corre solo. |
 | `docs/EVIDENCIA.md` | Resumen científico con referencias verificadas y reglas de publicidad honesta. |
@@ -99,7 +100,7 @@
 
 1. ⚠️ Poner el número real de WhatsApp en `CONFIG.whatsapp` (hoy está vacío: el cliente elige el chat y ve un aviso de vista previa).
 2. ⚠️ Confirmar el permiso de las fotos y los códigos INVIMA.
-3. Publicar (15 min): comprar un dominio → Cloudflare Pages → "Create project" → conectar este repo de GitHub (rama principal, sin comando de build, carpeta raíz `/`) → agregar el dominio personalizado → correr `python3 tools/set_domain.py https://tu-dominio.com`, hacer commit y push. **No usar GitHub Pages** (sus términos prohíben tiendas online).
+3. Publicar (15 min): comprar un dominio → Cloudflare Pages → "Create project" → conectar este repo de GitHub (rama principal, comando de build `python3 tools/build_dist.py`, carpeta de salida `dist`) → agregar el dominio personalizado → correr `python3 tools/set_domain.py https://tu-dominio.com`, hacer commit y push. **No usar GitHub Pages** (sus términos prohíben tiendas online).
 4. Definir la tarifa de envío (`CONFIG.envio`) y los tiempos reales de la transportadora.
 4b. Dropshipping: abrir una cuenta en la plataforma elegida, escoger 3 a 5 accesorios, poner `precio` y foto (`assets/img/p-<id>.webp`) y quitar `estado:'proximamente'`.
 5. Crear las redes y pegar sus URL en `CONFIG.redes`. Publicar los primeros videos y pegar sus URL en `VIDEOS`.
@@ -233,3 +234,9 @@ Tarea de hoy: <...>
    - Además: lectura honesta del plan, plan por etapas (semana 0 → meses 4 a 6), metas para pasar a la red, rutina y presupuesto.
 4. Pruebas nuevas del bloque "Te atiende". `admin.py` se probó en una copia (vendedor, estado) y esa copia se cargó en el navegador sin errores. Todas las pruebas pasan.
 5. Se volvió a publicar la vista previa.
+
+### Sesión 12 · 2026-11-16 · publicación
+1. `tools/build_dist.py` y `dist/` (en `.gitignore`): separa lo público de lo interno. ⚠️ Antes se recomendaba conectar el repo con la raíz `/`, lo que habría publicado los documentos internos. Ahora la carpeta de salida es `dist`.
+2. Cloudflare: el host api.cloudflare.com es accesible desde el entorno "Coffeezero" y wrangler 4.162.0 está instalado en el scratchpad. El token del dueño se guardó como secreto de red, pero Cloudflare responde 6111 ("Invalid format for Authorization header") en los 2 intentos: el valor pegado no es un API Token, o el formulario no se guardó como tipo Bearer.
+3. Se le entregó al dueño `expreso-web.zip` (contenido de `dist/`) para subirlo a mano en Workers & Pages → Upload assets.
+4. Para publicar cuando el token esté bien: `python3 tools/build_dist.py && CLOUDFLARE_API_TOKEN=proxy-injected npx wrangler pages deploy dist --project-name expreso`. Antes hay que crear el proyecto y pasar CLOUDFLARE_ACCOUNT_ID; el ID se obtiene con GET /client/v4/accounts.
