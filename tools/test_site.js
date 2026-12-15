@@ -236,6 +236,40 @@ const ok = (cond, msg) => { console.log((cond ? '  ✔ ' : '  ✘ ') + msg); if 
     await c.close();
   }
 
+  // ---------- CSP real: sirve dist/ con las cabeceras de dist/_headers ----------
+  const DIST = path.join(ROOT, 'dist');
+  if (fs.existsSync(path.join(DIST, '_headers'))) {
+    console.log('Seguridad (CSP de dist/_headers)');
+    const hdr = {}; let blk = null;
+    for (const l of fs.readFileSync(path.join(DIST, '_headers'), 'utf8').split('\n')) {
+      if (/^\S/.test(l) && !l.startsWith('#')) blk = l.trim();
+      else if (blk === '/*' && /^\s+[\w-]+:/.test(l)) { const i = l.indexOf(':'); hdr[l.slice(0, i).trim()] = l.slice(i + 1).trim(); }
+    }
+    const sd = http.createServer((req, res) => {
+      const f = path.join(DIST, decodeURIComponent(req.url.split('?')[0]).replace(/^\/$/, '/index.html'));
+      if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
+      res.writeHead(200, { ...hdr, 'Content-Type': f.endsWith('.html') ? 'text/html; charset=utf-8' : 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
+    });
+    await new Promise(r => sd.listen(0, r));
+    const cc = await browser.newContext({ viewport: { width: 390, height: 800 } });
+    await cc.route(/googletagmanager\.com|connect\.facebook\.net/, r => r.fulfill({ status: 200, contentType: 'application/javascript', body: '' }));
+    await cc.addInitScript(() => { window.__csp = []; document.addEventListener('securitypolicyviolation', e => window.__csp.push(e.violatedDirective + ' ' + (e.blockedURI || 'inline'))); });
+    const pc = await cc.newPage(); // sin watch(): el XSS simulado genera a propósito una violación en consola
+    await pc.goto(`http://127.0.0.1:${sd.address().port}/`, { waitUntil: 'load' });
+    ok(/script-src 'sha256-/.test(hdr['Content-Security-Policy'] || ''), 'dist/_headers trae CSP con huellas sha256');
+    ok(await pc.locator('#grid .card').count() === 21, 'con CSP estricta la tienda funciona (21 productos)');
+    await pc.click('[data-add="tinto"]'); await pc.click('[data-open="mocha"]'); await pc.keyboard.press('Escape');
+    await pc.evaluate(() => { window.EXPRESO.CONFIG.analitica = { ga4: 'G-TEST1234', metaPixel: '1234567890' }; window.EXPRESO.consentimiento(); });
+    await pc.click('[data-ck="si"]'); await pc.waitForTimeout(400);
+    const inj = await pc.evaluate(() => document.querySelector('style') && getComputedStyle(document.body).backgroundColor);
+    const v = await pc.evaluate(() => window.__csp);
+    ok(v.length === 0 && !!inj, 'sin violaciones de CSP (incluida la analítica cargada) ' + v.join(' | '));
+    await pc.evaluate(() => { const d = document.createElement('div'); d.innerHTML = '<img src="data:," onerror="window.__pwn=1">'; document.body.appendChild(d); });
+    await pc.waitForTimeout(300);
+    ok(!(await pc.evaluate(() => window.__pwn)) && (await pc.evaluate(() => window.__csp.length)) > 0, 'CSP bloquea código inyectado (manejador onerror de un XSS simulado)');
+    await cc.close(); sd.close();
+  } else console.log('  (sin dist/: corre "python3 tools/build_dist.py" para probar la CSP real)');
+
   let axePath = null; try { axePath = require.resolve('axe-core/axe.min.js', { paths: [ROOT] }); } catch (e) {}
   if (axePath) {
     console.log('Accesibilidad (axe-core)');
