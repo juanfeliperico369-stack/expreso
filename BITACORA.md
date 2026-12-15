@@ -1,5 +1,7 @@
 # BITÁCORA · Proyecto EXPRESO
 
+> **ESTADO (15-dic-2026): EN PAUSA / ARCHIVADO EN BUEN ESTADO.** El dueño lo detuvo porque Gano Excel lanzó su propia tienda online. Todo está completo, probado y documentado. Para retomarlo o reutilizarlo, empieza por `docs/BIBLIA-DEL-PROYECTO.md`, `docs/FUTURO-Y-MERCADO.md` y `docs/SIGUIENTE-PROYECTO.md`.
+
 > **Archivo de traspaso.** Si eres una IA (o una persona) que continúa este proyecto, lee esto primero. Aquí está el contexto completo, las decisiones tomadas, cómo editar todo y qué falta. **Actualiza el "Registro de sesiones" cada vez que cambies algo.**
 
 ---
@@ -247,3 +249,31 @@ Tarea de hoy: <...>
 3. Se corrió `set_domain.py` con ese dominio: canonical, og:image, robots.txt, sitemap.xml y los catálogos de Meta y marketplaces ya apuntan al link real.
 4. **Cómo actualizar la web (mientras no haya token):** `python3 tools/build_dist.py` → comprimir el **contenido** de `dist/` en un zip (index.html en la raíz del zip) → el dueño lo sube en Cloudflare → Workers & Pages → expreso → nueva versión/despliegue.
 5. Si algún día hay un API Token válido, usar wrangler (ver Sesión 12). Ojo: el despliegue actual es un **Worker** (workers.dev), no un proyecto de Pages.
+
+### Sesión 13 · 2026-12-15 · cierre: seguridad, versiones, biblia y próximo proyecto
+1. **Auditoría de seguridad:** no hay secretos en el repositorio ni en su historial. El único dato personal es el correo del autor del commit inicial, que pone GitHub. **El repositorio es PÚBLICO** (decisión pendiente del dueño, ver `docs/PROPIEDAD-INTELECTUAL.md` §7).
+2. **CSP estricta:** `tools/build_dist.py` calcula las huellas sha256 de los 2 scripts inline y escribe `script-src 'sha256-…' 'strict-dynamic'`, más `object-src`, `base-uri`, `form-action` y `frame-ancestors` en `'none'`. Se quitó el `onload` inline de las fuentes. Cabeceras nuevas: X-Frame-Options, COOP y una Permissions-Policy más amplia.
+3. **Pruebas nuevas:** sirven `dist/` con su CSP real y verifican cero violaciones (incluida la analítica cargada) y un XSS simulado bloqueado. **88 verificaciones en verde** en la v1.2 y todas en verde en la v2 (`EXPRESO_HTML=versiones/v2/index.html node tools/test_site.js`).
+4. **LICENSE** (todos los derechos reservados), **NOTICE.md** (terceros) y **SECURITY.md**.
+5. **Versiones:**
+
+| Versión | Commit | Descripción |
+|---|---|---|
+| **v1.1-original** | `6929cee` | La que estaba en línea antes de este cierre |
+| **v1.2** | El commit de esta sesión | v1.1 + seguridad |
+| **v2.0 "Noir"** | `versiones/v2/index.html`, generada por `tools/build_v2.py` | Otra firma visual (Fraunces y Manrope, paleta espresso/latón, portada dividida, la tienda primero, capítulos numerados), mismo motor y mismas pruebas |
+
+   ⚠️ El proxy de esta sesión **no permite** subir etiquetas ni escribir en `main` (403): solo se pueden subir cambios a la rama de trabajo. El dueño puede crear las etiquetas o fusionar a `main` desde GitHub.
+6. **Entregables web** (zips listos para Cloudflare: Workers & Pages → Upload assets): `expreso-v1.1-original-web.zip`, `expreso-v1.2-segura-web.zip` y `expreso-v2-noir-web.zip`. Se regeneran con:
+   - `python3 tools/build_dist.py` (v1.2);
+   - `python3 tools/build_v2.py && python3 tools/build_dist.py versiones/v2/index.html dist-v2` (v2);
+   - `git archive 6929cee` + `build_dist` (v1.1).
+7. **Documentos:**
+   - `docs/BIBLIA-DEL-PROYECTO.md`: fuente única de verdad.
+   - `docs/PROPIEDAD-INTELECTUAL.md`: derecho de autor, registro en la DNDA, marca, evaluación de patentes (ninguna viable, Decisión 486 art. 15), autoría con IA, cómo reclamar y modelos A/B/C.
+   - `docs/HUELLAS-v1.2.txt`: SHA-256 de los archivos clave.
+   - `docs/FUTURO-Y-MERCADO.md`: simulación de 6 meses (pesimista $0,95 M · base $1,01 M · optimista $4,65 M) y 4 caminos para una segunda vida.
+   - `docs/SIGUIENTE-PROYECTO.md`: evaluación de habilidades, la Tab S10 FE como estudio, 10 ideas, plan de 2 carriles (servicio web + universo transmedia) y plan de lanzamiento del videojuego.
+8. **Cloudflare:** el token guardado como secreto del entorno sigue dando el error 6111 (formato inválido) después de 5 intentos del dueño. La web en vivo es la v1.1 sin dominio (primer zip). Para actualizar, el dueño sube el zip nuevo a mano o consigue un API Token válido (plantilla "Edit Cloudflare Workers").
+9. **Vista previa en claude.ai:** se volvió a publicar la v1.2 en el mismo enlace y se publicó la v2 en un enlace aparte (ver el reporte final del chat).
+10. **Para quien releve:** no hay tareas abiertas en el código. Las decisiones pendientes son del dueño: repo público o privado, nombre legal completo en `LICENSE` (hoy dice "Juan Felipe Rico", deducido de su usuario: confirmar), registro en la DNDA y elegir el próximo proyecto.
