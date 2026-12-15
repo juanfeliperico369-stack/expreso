@@ -6,11 +6,15 @@ Uso:  python3 tools/build_dist.py   →  luego publica dist/ (Cloudflare Pages: 
 """
 import pathlib, shutil
 
+import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DIST = ROOT / 'dist'
+# Uso opcional: python3 tools/build_dist.py versiones/v2/index.html dist-v2   (otra versión, misma seguridad)
+HTML_SRC = (ROOT / sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'index.html'
+DIST = ROOT / (sys.argv[2] if len(sys.argv) > 2 else 'dist')
 shutil.rmtree(DIST, ignore_errors=True)
 (DIST / 'assets').mkdir(parents=True)
-for f in ['index.html', '_headers', 'robots.txt', 'sitemap.xml']:  # nada más sale a internet
+shutil.copy2(HTML_SRC, DIST / 'index.html')
+for f in ['_headers', 'robots.txt', 'sitemap.xml']:  # nada más sale a internet
     if (ROOT / f).exists(): shutil.copy2(ROOT / f, DIST / f)
 if (ROOT / 'assets' / 'og.jpg').exists(): shutil.copy2(ROOT / 'assets' / 'og.jpg', DIST / 'assets' / 'og.jpg')
 if (ROOT / 'assets' / 'catalogo').exists(): shutil.copytree(ROOT / 'assets' / 'catalogo', DIST / 'assets' / 'catalogo')

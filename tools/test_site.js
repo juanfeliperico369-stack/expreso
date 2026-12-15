@@ -6,8 +6,11 @@ const http = require('http'), fs = require('fs'), path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const shotsDir = process.argv.includes('--shots') ? process.argv[process.argv.indexOf('--shots') + 1] : null;
+// EXPRESO_HTML=versiones/v2/index.html node tools/test_site.js  → prueba otra versión con las mismas pruebas
+const PAGE = process.env.EXPRESO_HTML ? path.resolve(process.env.EXPRESO_HTML) : path.join(ROOT, 'index.html');
 const server = http.createServer((req, res) => {
-  const f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]).replace(/^\/$/, '/index.html'));
+  const u = decodeURIComponent(req.url.split('?')[0]);
+  const f = (u === '/' || u === '/index.html') ? PAGE : path.join(ROOT, u);
   if (!f.startsWith(ROOT) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'Content-Type': f.endsWith('.html') ? 'text/html; charset=utf-8' : 'application/octet-stream' });
   fs.createReadStream(f).pipe(res);
