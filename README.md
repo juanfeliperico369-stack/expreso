@@ -27,6 +27,6 @@ node tools/test_site.js        # pruebas automáticas (Playwright)
 | v2.0 "Noir" | Otra firma visual, mismo motor | `python3 tools/build_v2.py` → `versiones/v2/index.html` |
 
 ## Documentos
-[Biblia](docs/BIBLIA-DEL-PROYECTO.md) · [Plan de acción](PLAN-DE-ACCION.md) · [Guía de negocio](GUIA-NEGOCIO.md) · [Propiedad intelectual](docs/PROPIEDAD-INTELECTUAL.md) · [Futuro y mercado](docs/FUTURO-Y-MERCADO.md) · [Siguiente proyecto](docs/SIGUIENTE-PROYECTO.md) · [Evidencia](docs/EVIDENCIA.md) · [Guiones](docs/GUIONES-VIDEOS.md) · [Plantillas WhatsApp](docs/WHATSAPP-PLANTILLAS.md) · [Seguridad](SECURITY.md) · [Bitácora](BITACORA.md)
+[Biblia](docs/BIBLIA-DEL-PROYECTO.md) · [Plan de acción](PLAN-DE-ACCION.md) · [Guía de negocio](GUIA-NEGOCIO.md) · [Propiedad intelectual](docs/PROPIEDAD-INTELECTUAL.md) · [Futuro y mercado](docs/FUTURO-Y-MERCADO.md) · [Siguiente proyecto](docs/SIGUIENTE-PROYECTO.md) · [Idea de ropa](docs/IDEA-ROPA-POD.md) · [Prompt próximo chat](docs/PROMPT-PROXIMO-CHAT.md) · [Evidencia](docs/EVIDENCIA.md) · [Guiones](docs/GUIONES-VIDEOS.md) · [Plantillas WhatsApp](docs/WHATSAPP-PLANTILLAS.md) · [Seguridad](SECURITY.md) · [Bitácora](BITACORA.md)
 
 © 2026 · Todos los derechos reservados (ver [LICENSE](LICENSE) y [NOTICE](NOTICE.md)).

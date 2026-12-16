@@ -277,3 +277,11 @@ Tarea de hoy: <...>
 8. **Cloudflare:** el token guardado como secreto del entorno sigue dando el error 6111 (formato inválido) después de 5 intentos del dueño. La web en vivo es la v1.1 sin dominio (primer zip). Para actualizar, el dueño sube el zip nuevo a mano o consigue un API Token válido (plantilla "Edit Cloudflare Workers").
 9. **Vista previa en claude.ai:** se volvió a publicar la v1.2 en el mismo enlace y se publicó la v2 en un enlace aparte (ver el reporte final del chat).
 10. **Para quien releve:** no hay tareas abiertas en el código. Las decisiones pendientes son del dueño: repo público o privado, nombre legal completo en `LICENSE` (hoy dice "Juan Felipe Rico", deducido de su usuario: confirmar), registro en la DNDA y elegir el próximo proyecto.
+
+### Sesión 14 · 2026-12-16 · idea de ropa y traspaso
+1. `docs/IDEA-ROPA-POD.md`:
+   - opinión y plataformas investigadas: Fourthwall, Printful, Gelato, Redbubble/TeePublic y taller DTF local;
+   - modelo en 3 capas (global automática, Colombia semiautomática, marca);
+   - 10 ideas de colecciones, plan de 90 días, números estimados y aspectos legales.
+2. `docs/PROMPT-PROXIMO-CHAT.md`: prompt listo para pegar en un chat nuevo, con perfil, evaluación, plan de dos carriles e idea de ropa.
+3. Hallazgo clave: enviar desde el exterior a Colombia trae aduana y demoras (unos US$29 y 13 días hábiles de envío genérico desde EE. UU.). Para clientes colombianos conviene un taller local; para el exterior, Fourthwall o Printful.
