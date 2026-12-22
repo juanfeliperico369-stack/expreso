@@ -23,6 +23,9 @@ IDEA NUEVA: ROPA CON MIS DISEÑOS (impresión bajo demanda)
 - Capa marca: drops limitados de 2 semanas con historia, el wallpaper a juego gratis, la canción del drop y videos del proceso en la tablet.
 - Plan de 90 días: nombre inventado y registrable (SIC clase 25), 10 diseños (PNG transparente, 300 ppp, ~4500×5400 px), muestras de 3 talleres, Drop 0 con 5 diseños, Drop 1 con cuenta regresiva y colaboraciones, y luego medir y repetir. Margen mínimo del 25 % por prenda.
 
+REGLAS DE TRABAJO: sigue docs/PROTOCOLO-DE-TRABAJO.md del repo (calidad profesional, originalidad, diversión y profundidad, eficiencia quirúrgica, pruebas largas solo cuando yo las pida, plan por fases flexible, registro con estados y relevo siempre actualizado).
+ESTADO: Expreso está archivado y estable (v1.2 y v2 Noir). El próximo proyecto es la marca de ropa y el universo creativo.
+
 QUÉ QUIERO EN ESTE CHAT
 [Escribe aquí tu tarea, por ejemplo: "ayúdame a definir el nombre y la estética de la marca de ropa", "crea la web hub con mis diseños", "haz el plan de mi primer drop".]
 ```

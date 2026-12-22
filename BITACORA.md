@@ -285,3 +285,8 @@ Tarea de hoy: <...>
    - 10 ideas de colecciones, plan de 90 días, números estimados y aspectos legales.
 2. `docs/PROMPT-PROXIMO-CHAT.md`: prompt listo para pegar en un chat nuevo, con perfil, evaluación, plan de dos carriles e idea de ropa.
 3. Hallazgo clave: enviar desde el exterior a Colombia trae aduana y demoras (unos US$29 y 13 días hábiles de envío genérico desde EE. UU.). Para clientes colombianos conviene un taller local; para el exterior, Fourthwall o Printful.
+
+### Sesión 15 · 2026-12-22 · protocolo
+- Protocolo de trabajo guardado en `docs/PROTOCOLO-DE-TRABAJO.md` y prompt de relevo actualizado. **Completado.**
+- Estabilizar el proyecto: Expreso v1.2 y v2 quedan congelados y probados. **Completado.**
+- Fase 1 de la marca de ropa: **En espera del "ok" del dueño.**
