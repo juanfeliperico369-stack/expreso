@@ -294,3 +294,6 @@ Tarea de hoy: <...>
 ### Sesión 16 · 2026-12-25 · privacidad
 - Nombre del dueño retirado de los archivos; el titular se identifica solo con su correo. **Completado.** El historial de Git anterior aún lo contiene.
 - Repositorio en privado: el proxy de la sesión no permite cambiar ajustes. **Pendiente del dueño** (Settings, Danger Zone, Change visibility).
+
+### Sesión 17 · 2026-12-25 · archivo
+- `archivo/expreso-gano.html`: tienda Gano en un solo HTML sin conexión (fotos y fuentes dentro, noindex). Se regenera con `python3 tools/archivar.py`. **Completado.**
