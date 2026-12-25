@@ -13,7 +13,7 @@
   python3 tools/admin.py ga4 G-ABC123XYZ | off          # Google Analytics 4
   python3 tools/admin.py pixel 123456789012345 | off    # Meta Pixel
   python3 tools/admin.py red Instagram https://instagram.com/expreso.co
-  python3 tools/admin.py vendedor "Juan Felipe" "Medellín" "Te ayudo a elegir tu café"
+  python3 tools/admin.py vendedor "Nombre" "Ciudad" "Te ayudo a elegir tu café"
   python3 tools/admin.py estado                          # qué falta para lanzar
 
 Después de cambiar algo: node tools/test_site.js  (y publica la web).

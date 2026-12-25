@@ -109,7 +109,7 @@ Te inscribes en Gano Excel con tu amigo como patrocinador. Según el volante, ha
 | Cambiar un precio | `python3 tools/admin.py precio tinto 149900` |
 | Marcar un producto agotado o volver a venderlo | `python3 tools/admin.py agotado tinto` / `disponible tinto` |
 | Poner una promo con fecha | `python3 tools/admin.py promo "Envío gratis desde $300.000" 2026-12-31` |
-| Mostrar quién atiende | `python3 tools/admin.py vendedor "Juan Felipe" "Ciudad" "Frase"` |
+| Mostrar quién atiende | `python3 tools/admin.py vendedor "Nombre" "Ciudad" "Frase"` |
 | Activar la medición | `python3 tools/admin.py ga4 G-…` y `pixel 123…` |
 | Publicar con mi dominio | `python3 tools/set_domain.py https://tu-dominio.com` (también regenera el catálogo de Meta) |
 | Subir productos a Facebook, Instagram o WhatsApp | Commerce Manager → subir `export/catalogo-meta.csv` |

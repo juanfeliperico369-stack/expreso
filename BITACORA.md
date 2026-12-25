@@ -8,7 +8,7 @@
 
 ## 1. Qué es Expreso
 
-- **Dueño:** Juan Felipe (Colombia). Habla español; quiere respuestas cortas y trabajo "quirúrgico", sin gastar uso de más.
+- **Dueño:** juanfeliperico369@gmail.com (Colombia). Habla español; quiere respuestas cortas y trabajo "quirúrgico", sin gastar uso de más.
 - **Negocio:** tienda online de **café y productos con Ganoderma lucidum (reishi) de Gano Excel**. Un amigo del dueño ya es distribuidor y le consigue los productos más baratos.
 - **Modelo, fase 1 (actual):** reventa. El cliente pide en la web → el pedido llega por WhatsApp → el dueño compra el producto en Gano Excel → lo envía → gana el margen.
 - **Modelo, fase 2:** entrar de lleno al multinivel de Gano Excel (Ley 1700 de 2013). Llegaría con capital y con una base de clientes a la que ofrecerle la oportunidad de ser socios.
@@ -276,7 +276,7 @@ Tarea de hoy: <...>
    - `docs/SIGUIENTE-PROYECTO.md`: evaluación de habilidades, la Tab S10 FE como estudio, 10 ideas, plan de 2 carriles (servicio web + universo transmedia) y plan de lanzamiento del videojuego.
 8. **Cloudflare:** el token guardado como secreto del entorno sigue dando el error 6111 (formato inválido) después de 5 intentos del dueño. La web en vivo es la v1.1 sin dominio (primer zip). Para actualizar, el dueño sube el zip nuevo a mano o consigue un API Token válido (plantilla "Edit Cloudflare Workers").
 9. **Vista previa en claude.ai:** se volvió a publicar la v1.2 en el mismo enlace y se publicó la v2 en un enlace aparte (ver el reporte final del chat).
-10. **Para quien releve:** no hay tareas abiertas en el código. Las decisiones pendientes son del dueño: repo público o privado, nombre legal completo en `LICENSE` (hoy dice "Juan Felipe Rico", deducido de su usuario: confirmar), registro en la DNDA y elegir el próximo proyecto.
+10. **Para quien releve:** no hay tareas abiertas en el código. Las decisiones pendientes son del dueño: repo público o privado, titular en `LICENSE` (resuelto: solo el correo), registro en la DNDA y elegir el próximo proyecto.
 
 ### Sesión 14 · 2026-12-16 · idea de ropa y traspaso
 1. `docs/IDEA-ROPA-POD.md`:
@@ -290,3 +290,7 @@ Tarea de hoy: <...>
 - Protocolo de trabajo guardado en `docs/PROTOCOLO-DE-TRABAJO.md` y prompt de relevo actualizado. **Completado.**
 - Estabilizar el proyecto: Expreso v1.2 y v2 quedan congelados y probados. **Completado.**
 - Fase 1 de la marca de ropa: **En espera del "ok" del dueño.**
+
+### Sesión 16 · 2026-12-25 · privacidad
+- Nombre del dueño retirado de los archivos; el titular se identifica solo con su correo. **Completado.** El historial de Git anterior aún lo contiene.
+- Repositorio en privado: el proxy de la sesión no permite cambiar ajustes. **Pendiente del dueño** (Settings, Danger Zone, Change visibility).
