@@ -297,3 +297,6 @@ Tarea de hoy: <...>
 
 ### Sesión 17 · 2026-12-25 · archivo
 - `archivo/expreso-gano.html`: tienda Gano en un solo HTML sin conexión (fotos y fuentes dentro, noindex). Se regenera con `python3 tools/archivar.py`. **Completado.**
+
+### Sesión 18 · 2026-12-30 · cierre
+- Entrega final para la IA central en `entrega/ENTREGA.md`. **Completado. Sesión cerrada.**
